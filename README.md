@@ -1,69 +1,63 @@
 # Metro Awakening FlatXR PC Mod
 
-An experimental keyboard-and-mouse flatscreen mod for Metro Awakening, built around a custom OpenXR runtime and UE4SS.
+Play Metro Awakening on a monitor with a keyboard and mouse, without a VR headset. FlatXR is an unofficial, experimental mod for Windows 10 and 11 x64. You need your own compatible copy of the game.
 
-## Download
+**[Download the December preview ZIP](https://github.com/jock1111/metro-awakening-flatxr/releases/download/v2026.12.12-preview/Metro-Awakening-FlatXR-Installer-2026.12.12.zip)** · [Release notes, installer and checksums](https://github.com/jock1111/metro-awakening-flatxr/releases/tag/v2026.12.12-preview)
 
-[Download the preview installer ZIP](https://github.com/jock1111/metro-awakening-flatxr/releases/download/v2026.11.11.1-preview/Metro-Awakening-FlatXR-Installer-2026.11.11.1.zip)
+The ZIP contains the unsigned Windows installer, setup instructions, supported game fingerprints and the installer's SHA-256 checksum. You only need the ZIP. The game and optional voice packs are separate.
 
-[Release notes and individual files](https://github.com/jock1111/metro-awakening-flatxr/releases/tag/v2026.11.11.1-preview)
+## What's new in 2026.12.12
 
-The ZIP includes setup, installation notes, the supported-build fingerprints and the installer checksum. Setup is unsigned.
+- Change equipment shortcuts in **Settings → Key Bindings**, or press **F2** at the main or pause menu. Choose a key, press its replacement and select **Apply**. Assigning an occupied key swaps the two shortcuts.
+- Tap **F** for the flashlight or hold it to crank the charger. **L** or **M** toggles the lighter. **Q** or **4** uses a medkit.
+- Use **E** to operate supported doors, connect a held charger to a nearby port or start climbing. Use **W/S** to climb and **E** to detach.
+- The update revises the crosshair, aiming and reload poses, weapon cycling, ammo display and backpack interactions. It also changes loading artwork scaling and pause menu placement.
+- FlatXR advances past the VR motion warning and standing/seated setup automatically. The game includes spiders. Check the arachnophobia option in the game settings if needed.
 
-## Compatibility and testing
+![FlatXR key bindings panel with primary and alternate controls](docs/key-bindings.png)
 
-- Windows 10 or 11, x64.
-- Setup checks the shipping executable, `global.utoc` and `pakchunk0-Windows.utoc` against the reference build. The supported executable fingerprint starts with `c5d4ab74a0e82983`.
-- The launcher checks those fingerprints again when starting the game.
-- Steam installation detection, App ID metadata, client preflight and launcher environment are covered by automated fixture tests. **Steam gameplay validation is pending.**
-- **The latest weapon alignment, weapon swaps and backpack interactions require in-game validation.**
+*The key bindings panel rendered by the offline test app.*
 
-Installer tests cover clean installation, existing-loader backups, repair, locked-file rollback, uninstall, configuration recovery and special-character paths.
+## Before you install
 
-## Installation
+Setup and the launcher check three game files against [the supported build](Supported-build.json). The executable hash starts with `c5d4ab74a0e82983`. If setup reports a mismatch, please include your build ID in a [compatibility report](https://github.com/jock1111/metro-awakening-flatxr/issues).
 
-1. Close Metro Awakening and extract the ZIP.
-2. Run setup and select the game folder containing `Impact` and `Impact.exe`.
-3. For Steam, locate that folder through Properties → Installed Files → Browse.
-4. Start the usual game client. For Steam, sign in to the account that owns Metro Awakening.
-5. Use the **Metro Awakening PC** shortcut.
+**Known limits** — Steam gameplay and a complete campaign playthrough still need verification. Some VR interactions can be awkward, and players have reported getting stuck at the top of the Mushroom Farm ladder.
 
-For a detected Steam installation, setup installs App ID metadata for the custom launcher. Valve documents that metadata for applications launched outside the Steam client. [Steamworks initialization documentation](https://partner.steamgames.com/doc/api/steam_api)
+## Install or update
 
-## Preview features
+1. Close Metro Awakening, extract the ZIP and run `Metro-Awakening-FlatXR-Setup-2026.12.12.exe`.
+2. Select the folder containing `Impact` and `Impact.exe`. In Steam, use **Properties → Installed Files → Browse**.
+3. Start your game client and sign in to the account that owns the game. Launch **Metro Awakening PC** and choose the voice language, or run `Play-FlatXR-English.cmd` in the game folder for English.
+4. If you're updating from November, install in the same folder. Setup keeps your existing `FlatXR/flatxr.ini`. To switch from the old **Q** grab binding to **C** grab and **Q** medkit, open **Key Bindings → Restore Defaults → Apply**. Change individual keys instead if you want to keep your other shortcuts.
 
-- Keyboard movement, mouse look, sprint, crouch and hop.
-- Crosshair interaction and off-hand grabbing.
-- Size-aware held-item positioning and first-person firearm poses.
-- Right-click iron sights, a weapon selector and an ammo display.
-- Backpack equipment interface using Awakening's models.
-- Full-window loading artwork, opening tutorial suppression and hold-Space caption skipping.
+For a detected Steam installation, setup installs the [Steam App ID metadata](https://partner.steamgames.com/doc/api/steam_api) used by the custom launcher.
 
-## Main controls
+## Default controls
 
-| Action | Control |
+| Action | Key or mouse button |
 | --- | --- |
 | Move and look | WASD and mouse |
 | Sprint / crouch / hop | Shift / Ctrl / Space |
-| Interact / off-hand grab or release | E / Q |
+| Interact / off-hand grab or release | E / C |
 | Fire / aim / reload | Left click / right click / R |
 | Weapon selector | Hold Tab, select with mouse or wheel, release Tab |
-| Backpack | I |
-| Use selected backpack equipment | E or left click |
-| Flashlight | F |
-| Handgun / primary / grenade / heal | 1 / 2 / 3 / 4 |
-| Gas mask / filter / lighter / charger | G / T / L / Y |
+| Backpack / use selected item | I / E or left click |
+| Flashlight / crank charger | Tap F / hold F |
+| Draw or stow charger / crank | Tap Y / hold Y |
+| Handgun / primary / grenade | 1 / 2 / 3 |
+| Medkit | Q or 4. On ladders Q lets go. |
+| Gas mask / filter / lighter | G / T / L or M |
 | Holster / throw | H / middle click |
 | Skip opening caption pages | Hold Space |
+| Recenter view | Home |
 
-Runtime controls and view settings are in `FlatXR/flatxr.ini`.
+In the key editor, Delete clears a shortcut and Esc cancels key capture. Other controls and view settings are in `FlatXR/flatxr.ini`.
 
-## Repair and uninstall
+## Repair, uninstall and feedback
 
-Rerun setup to repair an installation. Use Windows Installed Apps or `FlatXR/setup/unins000.exe` to uninstall. The uninstaller restores the saved loader and settings. Backups are in `FlatXR/setup/original`, and recovered configuration edits are in `FlatXR/Recovered files`.
+Rerun setup to repair an installation. Uninstall through Windows Installed Apps or `FlatXR/setup/unins000.exe` to restore the original loader and settings for VR play. Backups are in `FlatXR/setup/original`. Recovered configuration edits are in `FlatXR/Recovered files`.
 
-## Feedback
+[Report a problem](https://github.com/jock1111/metro-awakening-flatxr/issues) with your Windows version, game build, installer result, chapter and the steps that triggered it. For Steam, include your Steam build ID.
 
-Report issues with the game build, Windows version, the control or item being tested and steps to reproduce the problem. Steam testing reports should include the Steam build ID and the installer compatibility-check result.
-
-Third-party licenses and notices are included with the installer.
+FlatXR uses a custom OpenXR runtime and UE4SS. Third-party licenses and notices are included with the installer.

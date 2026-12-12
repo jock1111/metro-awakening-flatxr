@@ -1,1 +1,2 @@
-0f68f5fdb9528d8c765aed0cbbdceb6494f0c1d99ceffd106fbb5aa867cc72a2  Metro-Awakening-FlatXR-Setup-2026.11.11.1.exe
+3e5d762d277f4bf369c5eda1e956eb962d4bc55838c3a17e2f0b177e495b48ee  Metro-Awakening-FlatXR-Setup-2026.12.12.exe
+8ae2de3171530dac08cf28cb63f85913c06f79a5642c9650a1ca7bcdcefcc676  Metro-Awakening-FlatXR-Installer-2026.12.12.zip
